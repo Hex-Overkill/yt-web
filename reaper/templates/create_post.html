@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}New Post{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card p-4">
+            <h3 class="mb-3">✏️ Create Post</h3>
+            <form method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title *</label>
+                    <input type="text" class="form-control" id="title" name="title"
+                           placeholder="Post title" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="caption" class="form-label">Caption</label>
+                    <textarea class="form-control" id="caption" name="caption" rows="3"
+                              placeholder="Optional caption or description"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Image Upload</label>
+                    <input type="file" class="form-control" id="image" name="image"
+                           accept="image/*">
+                    <div class="form-text">Allowed: png, jpg, jpeg, gif, webp, bmp, svg (max 16 MB)</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="link_url" class="form-label">Link URL</label>
+                    <input type="url" class="form-control" id="link_url" name="link_url"
+                           placeholder="https://example.com/target">
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-reaper">Publish Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

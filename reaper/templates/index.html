@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}Feed{% endblock %}
+{% block content %}
+    <div class="row mb-4">
+        <div class="col text-center">
+            <h1 class="display-6 fw-bold">☠ Andro Reaper Feed</h1>
+            <p class="text-secondary">Latest drops from the underworld</p>
+        </div>
+    </div>
+
+    {% if posts %}
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {% for post in posts %}
+                <div class="col">
+                    <div class="card h-100">
+                        {% if post.image_path %}
+                            <img src="{{ url_for('static', filename=post.image_path) }}"
+                                 class="card-img-top" alt="{{ post.title }}">
+                        {% endif %}
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">{{ post.title }}</h5>
+                            {% if post.caption %}
+                                <p class="card-text text-secondary">{{ post.caption }}</p>
+                            {% endif %}
+                            {% if post.link_url %}
+                                <a href="{{ post.link_url }}" target="_blank"
+                                   class="post-link mt-auto">🔗 {{ post.link_url }}</a>
+                            {% endif %}
+                            <small class="text-muted mt-2">
+                                {{ post.created_at[:10] if post.created_at else '' }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <p class="text-secondary fs-5">No posts yet.</p>
+        </div>
+    {% endif %}
+{% endblock %}

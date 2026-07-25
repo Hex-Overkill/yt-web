@@ -1,0 +1,64 @@
+{% extends "layout.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="m-0">🛠 Admin Dashboard</h3>
+    <a href="{{ url_for('create_post') }}" class="btn btn-reaper">+ New Post</a>
+</div>
+
+{% if posts %}
+    <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Image</th>
+                    <th>Link</th>
+                    <th>Date</th>
+                    <th style="width:100px">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                <tr>
+                    <td>{{ post.id }}</td>
+                    <td>{{ post.title }}</td>
+                    <td>
+                        {% if post.image_path %}
+                            <a href="{{ url_for('static', filename=post.image_path) }}"
+                               target="_blank">📷 View</a>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if post.link_url %}
+                            <a href="{{ post.link_url }}" target="_blank"
+                               class="text-truncate d-inline-block" style="max-width:220px">
+                                🔗 Link
+                            </a>
+                        {% else %}
+                            <span class="text-muted">—</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ post.created_at[:10] if post.created_at else '' }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('delete_post', post_id=post.id) }}"
+                              onsubmit="return confirm('Delete this post?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <p class="text-secondary fs-5">No posts yet. Create your first one.</p>
+        <a href="{{ url_for('create_post') }}" class="btn btn-reaper">+ New Post</a>
+    </div>
+{% endif %}
+{% endblock %}
